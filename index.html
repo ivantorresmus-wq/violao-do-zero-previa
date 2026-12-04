@@ -127,8 +127,10 @@ header.barra a.mini{font-size:14px;font-weight:600;color:var(--creme);text-decor
 .mod details{margin-top:18px;border-top:1px solid var(--linha);padding-top:14px}
 .mod summary{cursor:pointer;list-style:none;font-size:15px;font-weight:600;color:var(--creme);display:flex;justify-content:space-between;align-items:center}
 .mod summary::-webkit-details-marker{display:none}
-.mod summary::after{content:"+";font-size:22px;color:var(--ouro);transition:transform .2s}
-.mod details[open] summary::after{transform:rotate(45deg)}
+.mod summary::after{content:"+";flex:none;width:36px;height:36px;border-radius:50%;border:1px solid rgba(200,162,102,.6);display:grid;place-items:center;font-size:21px;line-height:1;font-weight:400;color:var(--ouro);transition:transform .25s,background .25s;animation:chama 2.4s ease-out infinite}
+@keyframes chama{0%{box-shadow:0 0 0 0 rgba(200,162,102,.55)}70%{box-shadow:0 0 0 14px rgba(200,162,102,0)}100%{box-shadow:0 0 0 0 rgba(200,162,102,0)}}
+.mod summary:hover::after{background:rgba(200,162,102,.15)}
+.mod details[open] summary::after{transform:rotate(45deg);animation:none}
 .mod ol{list-style:none;margin-top:12px;display:grid;gap:2px}
 .mod ol li{display:flex;gap:14px;font-size:15px;color:var(--creme-2);padding:7px 0;border-bottom:1px dashed rgba(200,162,102,.12)}
 .mod ol li span{color:var(--ouro);font-variant-numeric:tabular-nums;min-width:22px}
@@ -223,7 +225,7 @@ footer .aviso+.aviso{margin-top:18px}
 /* aparição */
 .rv{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.po{display:none}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.mod summary::after{animation:none}.po{display:none}html{scroll-behavior:auto}}
 
 /* ---------- celular e tablet ---------- */
 @media (max-width:900px){
