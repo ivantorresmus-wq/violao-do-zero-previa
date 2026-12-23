@@ -280,8 +280,23 @@ footer .aviso+.aviso{margin-top:18px}
 }
 @media (max-width:370px){.btn{padding:20px 18px;font-size:16px;gap:8px}.hero h1{font-size:48px}header.barra a.mini{padding:8px 14px;font-size:13px}}
 </style>
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '920659610398954');
+fbq('track', 'PageView');
+</script>
+<!-- Fim Meta Pixel -->
 </head>
 <body>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=920659610398954&ev=PageView&noscript=1"></noscript>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <linearGradient id="fio" x1="0" x2="600" y1="0" y2="0" gradientUnits="userSpaceOnUse">
@@ -637,6 +652,13 @@ const fixo=document.getElementById('fixo'),topo=document.getElementById('topo'),
 let passouTopo=false,naOferta=false;const upd=()=>fixo.classList.toggle('on',passouTopo&&!naOferta);
 new IntersectionObserver(([e])=>{passouTopo=!e.isIntersecting;upd()}).observe(topo);
 new IntersectionObserver(([e])=>{naOferta=e.isIntersecting;upd()},{threshold:.15}).observe(oferta);
+</script>
+<script>
+/* Meta Pixel: clique em qualquer botão de compra. AddToCart, para não duplicar o InitiateCheckout do checkout da Hotmart. */
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[href*="pay.hotmart.com"]');
+  if(a&&window.fbq)fbq('track','AddToCart',{content_name:'Violão do Zero'});
+});
 </script>
 </body>
 </html>
